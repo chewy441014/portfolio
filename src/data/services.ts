@@ -19,16 +19,6 @@ export const services = [
     color: 'green',
     action: 'Explore web development',
   },
-  {
-    id: 'private-chef',
-    number: '03',
-    title: 'Private chef',
-    subtitle: 'Make a little room at the table.',
-    description: 'A meal starts with the people sharing it. Let’s talk about what you have in mind.',
-    href: '/private-chef/',
-    color: 'orange',
-    action: 'Explore private chef services',
-  },
 ] as const;
 
 export type ServiceId = (typeof services)[number]['id'];
