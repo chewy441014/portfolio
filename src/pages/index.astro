@@ -4,6 +4,8 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 import Arrow from '../components/Arrow.astro';
 import Star from '../components/Star.astro';
 import { services } from '../data/services';
+import { Image } from 'astro:assets';
+import headshot from '../assets/preston-hill-headshot.jpg';
 ---
 <SiteLayout title="Preston Hill | Tutoring & Web Development" description="Math and science tutoring, websites, and Shopify improvements with Preston Hill. Explore support for your studies or a practical website for your business.">
   <section class="home-hero" aria-labelledby="home-heading">
@@ -14,12 +16,9 @@ import { services } from '../data/services';
         <p class="hero-description">Math and science tutoring, websites, and Shopify improvements. I bring curiosity and a hands-on approach to helping you understand a subject or build something useful.</p>
         <a class="button" href="#services">Find your starting point<Arrow /></a>
       </div>
-      <div class="hero-stack" aria-hidden="true">
-        <span class="stack-star"><Star /></span>
-        <div class="stack-card stack-book"><ServiceIcon kind="tutoring" /><span>Make it click.</span><span class="stack-index">01</span></div>
-        <div class="stack-card stack-browser"><div class="browser-bar"><i></i><i></i><i></i></div><ServiceIcon kind="web-development" /><span>Bring it to life.</span><span class="stack-index">02</span></div>
-        <span class="stack-caption">Understand it. Build it.</span>
-      </div>
+      <figure class="home-portrait">
+        <Image src={headshot} alt="Preston Hill" width={960} widths={[400, 640, 960]} sizes="(max-width: 760px) calc(100vw - 60px), 430px" format="webp" quality={85} loading="eager" fetchpriority="high" />
+      </figure>
     </div>
   </section>
 
@@ -42,3 +41,11 @@ import { services } from '../data/services';
 
   <section class="home-note" aria-labelledby="approach-heading"><div class="container note-inner"><span class="note-star"><Star /></span><div><p class="eyebrow">A common thread</p><h2 id="approach-heading">Good work starts<br />with understanding.</h2></div><p>That might mean finding the missing step in a math problem or understanding what a website needs to do. We’ll start by talking through your questions and goals.</p></div></section>
 </SiteLayout>
+
+<style>
+  .home-portrait { width: min(100%, 430px); margin: 0 auto; padding: 10px; border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-pink); box-shadow: 12px 12px 0 rgb(22 22 22 / 10%); }
+  .home-portrait :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% center; border-radius: 5px; }
+  @media (max-width: 760px) {
+    .home-portrait { max-width: 390px; margin-top: .5rem; box-shadow: 8px 8px 0 rgb(22 22 22 / 10%); }
+  }
+</style>

@@ -64,7 +64,9 @@ The shared stylesheet is `src/styles/global.css`. Its CSS variables contain the 
 
 `src/layouts/SiteLayout.astro` owns the page shell and metadata. Shared navigation, footer, illustrations, and forms live in `src/components/`. Service titles and homepage summaries live in `src/data/services.ts`.
 
-The first version uses system fonts and original inline SVG illustrations. React can be added when a specific interactive feature warrants it.
+The site uses system fonts, inline SVG illustrations, and a supplied portrait. Astro generates responsive WebP images for the portrait and case study. React can be added when a specific interactive feature warrants it.
+
+The selected portrait is `src/assets/preston-hill-headshot.jpg`, copied from the supplied `6O8A9317.jpg`. The Tamfooderie case-study screenshots were captured from the published [meal builder](https://tamfooderie.com/pages/build-your-meal-order) and [Christmas preorder page](https://tamfooderie.com/pages/christmas-pre-orders) on December 8, 2026. Their original JPEGs live in `src/assets/`; the page links to full-size versions. Retake these images when the featured ordering interfaces change.
 
 Copy is an initial draft for review. Before public launch, confirm service scope, subjects/student levels, qualifications, service area, availability, rates, and any photos or additional project examples. The site does not invent testimonials, credentials, client names, or prices.
 

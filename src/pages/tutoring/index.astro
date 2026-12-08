@@ -3,8 +3,35 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
 import InquiryForm from '../../components/InquiryForm.astro';
 ---
-<SiteLayout title="Math & Science Tutoring | Preston Hill" description="Math and science tutoring with Preston Hill. Bring your questions, explore the reasoning, and work through concepts one step at a time.">
-  <ServiceHero service="tutoring" heading="A little clarity" accent="goes a long way." description="Math and science can feel like a lot of moving pieces. Let’s slow things down, ask questions, and work through the ideas together." action="Ask about tutoring" note="One concept at a time." />
+<SiteLayout title="Math, Science & Computing Tutoring | Preston Hill" description="One-on-one tutoring at $30/hour, online or in person from Athens to Tyler, Texas. Math, high school science, computing, mechanical engineering, and K–6 support.">
+  <ServiceHero service="tutoring" heading="A little clarity" accent="goes a long way." description="One-on-one tutoring at $30/hour, online or in person from Athens to Tyler, Texas. Let’s slow things down, ask questions, and work through the ideas together." action="Ask about tutoring" note="One concept at a time." />
+
+  <section class="session-details" aria-label="Tutoring session details">
+    <div class="container">
+      <dl class="tutor-facts">
+        <div><dt>Rate</dt><dd>$30 per hour</dd></div>
+        <div><dt>Session format</dt><dd>One-on-one, online or in person</dd></div>
+        <div><dt>In-person area</dt><dd>Athens to Tyler, Texas</dd></div>
+        <div><dt>Current availability</dt><dd>Wednesday, Thursday, and Sunday</dd></div>
+      </dl>
+      <p class="schedule-note">My availability may change soon. We’ll confirm a time and, for in-person sessions, a suitable location together.</p>
+    </div>
+  </section>
+
+  <section class="section-space tutor-subjects" aria-labelledby="subjects-heading">
+    <div class="container">
+      <p class="eyebrow">Where I can help</p>
+      <h2 id="subjects-heading">Subjects and practical skills.</h2>
+      <dl class="subject-list">
+        <div><dt>Math</dt><dd>Pre-algebra, algebra I and II, geometry, precalculus algebra, and precalculus trigonometry.</dd></div>
+        <div><dt>Science</dt><dd>High school biology and high school physics.</dd></div>
+        <div><dt>Computing</dt><dd>Computer programming, web development, and software skills such as Microsoft Excel and Word.</dd></div>
+        <div><dt>Engineering</dt><dd>Mechanical engineering topics.</dd></div>
+        <div><dt>Elementary support</dt><dd>General homework support for kindergarten through sixth grade.</dd></div>
+      </dl>
+      <p class="subject-note">Share the assignment or topic you’re working on. For programming and engineering, include the language or course so I can confirm whether I’m a good fit.</p>
+    </div>
+  </section>
 
   <section class="section-space tutor-background" aria-labelledby="tutor-background-heading">
     <div class="container">
@@ -35,10 +62,6 @@ import InquiryForm from '../../components/InquiryForm.astro';
             <dt>Hands-on teaching at Rice University</dt>
             <dd>During my junior and senior years at Rice University, I taught welding for the Mechanical Engineering department—an opportunity to help students learn a practical skill.</dd>
           </div>
-          <div>
-            <dt>Technical communication at Anton Paar</dt>
-            <dd>Explaining complex technical problems and solutions to customers at Anton Paar gave me practice gauging understanding, asking purposeful questions, and making technical ideas approachable.</dd>
-          </div>
         </dl>
       </div>
     </div>
@@ -51,12 +74,22 @@ import InquiryForm from '../../components/InquiryForm.astro';
       <li><span class="step-number">02</span><h3>Follow a useful question.</h3><p>Explore the connections between ideas, explain your reasoning, and work toward your own understanding with guided questions.</p></li>
       <li><span class="step-number">03</span><h3>Make progress visible.</h3><p>Try another example and explain the idea in your own words. We’ll use that progress to decide what to work on next.</p></li>
     </ol>
-    <div class="topic-strip"><span class="eyebrow">Start a conversation about</span><ul><li>Math concepts</li><li>Science concepts</li><li>Problem solving</li><li>Study questions</li></ul></div>
   </div></section>
-  <InquiryForm service="tutoring" heading="What are you working on?" description="Tell me the subject, the student’s level, and what you’d like help understanding. We can discuss whether it’s a good fit and how to get started." detailLabel="Subject or topic" detailPlaceholder="For example: algebra or chemistry" messagePlaceholder="Tell me what you’re studying, what feels unclear, and any scheduling preferences." />
+  <InquiryForm service="tutoring" heading="What are you working on?" description="Tell me the subject, the student’s level, and what you’d like help understanding. Let me know whether you prefer an online session or a suitable local meeting place." detailLabel="Subject and student level" detailPlaceholder="For example: algebra II, grade 10" messagePlaceholder="Include your subject and level, what feels unclear, online or in person, your location if meeting locally, and preferred times." />
 </SiteLayout>
 
 <style>
+  .session-details, .tutor-subjects { border-bottom: 1px solid var(--color-rule); }
+  .session-details { padding-block: 30px; }
+  .tutor-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; }
+  .tutor-facts dt { margin-bottom: .5rem; font-size: .9rem; font-weight: 600; }
+  .tutor-facts dd { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+  .schedule-note { margin: 1.5rem 0 0; font-size: .95rem; }
+  .subject-list { margin: 2rem 0 0; }
+  .subject-list > div { display: grid; grid-template-columns: minmax(150px, .6fr) minmax(0, 1.8fr); gap: 2rem; padding-block: 1.2rem; border-top: 1px solid var(--color-rule); }
+  .subject-list dt { font-weight: 600; }
+  .subject-list dd { margin: 0; }
+  .subject-note { max-width: 52rem; margin: 1.5rem 0 0; }
   .tutor-background { border-bottom: 1px solid var(--color-rule); }
   .tutor-introduction { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 5rem; }
   .tutor-story p { max-width: 40rem; }
@@ -74,9 +107,12 @@ import InquiryForm from '../../components/InquiryForm.astro';
   .experience-list dt { font-size: .95rem; font-weight: 600; }
   .experience-list dd { max-width: 50rem; margin: 0; font-size: .95rem; }
   @media (max-width: 1000px) {
+    .tutor-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tutor-introduction { gap: 2.5rem; }
   }
   @media (max-width: 760px) {
+    .tutor-facts { grid-template-columns: 1fr; gap: 1.25rem; }
+    .subject-list > div { grid-template-columns: 1fr; gap: .5rem; }
     .tutor-introduction { grid-template-columns: 1fr; gap: 1.8rem; }
     .tutor-values { padding: 26px; }
     .tutor-experience { margin-top: 2.5rem; padding-top: 2rem; }
