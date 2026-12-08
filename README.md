@@ -1,13 +1,12 @@
 # Preston Hill — personal services website
 
-Four static pages built with Astro and TypeScript, ready for Netlify:
+Three static pages for tutoring and web development, built with Astro and TypeScript and ready for Netlify:
 
 | Page | URL | Source |
 | --- | --- | --- |
 | Home | `/` | `src/pages/index.astro` |
 | Tutoring | `/tutoring/` | `src/pages/tutoring/index.astro` |
 | Web development | `/web-development/` | `src/pages/web-development/index.astro` |
-| Private chef | `/private-chef/` | `src/pages/private-chef/index.astro` |
 
 ## Local setup
 
@@ -36,7 +35,7 @@ npm run check
 npm test
 ```
 
-`check` checks Astro and TypeScript files. `test` checks types, builds the production site, and checks all four generated pages for navigation, correct active links, distinct titles, valid local links/assets/anchors, and Netlify form markup.
+`check` checks Astro and TypeScript files. `test` checks types, builds the production site, and checks all three generated pages for navigation, correct active links, distinct titles, valid local links/assets/anchors, and Netlify form markup. It also checks that the retired chef service is no longer advertised or generated.
 
 To view the production build:
 
@@ -48,7 +47,7 @@ npm run preview
 
 Open the address printed by the preview command. Production preview uses the most recent build; rebuild after source changes. Ctrl+C stops the production preview.
 
-Manually review all four pages at phone and desktop sizes. Check the main navigation, keyboard Tab/Enter use, skip link, inquiry anchors, required fields, and email validation. All navigation stays visible on small screens, including without JavaScript.
+Manually review all three pages at phone and desktop sizes. Check the main navigation, keyboard Tab/Enter use, skip link, inquiry anchors, required fields, and email validation. All navigation stays visible on small screens, including without JavaScript.
 
 ## Design and editing
 
@@ -75,7 +74,7 @@ Each service page has its own form name and a hidden service identifier. Forms i
 
 Development mode and production previews on localhost prevent submissions and show a clear preview message. No local test inquiry is sent. Without JavaScript, local servers do not process form submissions.
 
-The forms are prepared for Netlify; delivery is not configured by simply running Astro. On Netlify, enable form detection **before a fresh deploy**, verify all three forms appear, and configure email notifications to your chosen address. Send a test inquiry on the deployed site and verify both the stored submission and the email before treating the forms as ready. No recipient email address is embedded in the source.
+The forms are prepared for Netlify; delivery is not configured by simply running Astro. On Netlify, enable form detection **before a fresh deploy**, verify both service forms appear, and configure email notifications to your chosen address. Send a test inquiry on the deployed site and verify both the stored submission and the email before treating the forms as ready. No recipient email address is embedded in the source.
 
 ## Eventual Netlify deployment
 
@@ -85,6 +84,8 @@ Connect this repository as one Netlify project. The tracked `netlify.toml` suppl
 - Publish directory: `dist`
 - Node version: read from `.nvmrc`
 
-All four pages are generated as HTML. No server adapter is required. Review feature branches in Deploy Previews and merge finished changes to the production branch when ready. Final form delivery needs a deployed-site check as described above.
+All three pages are generated as HTML. No server adapter is required. Review feature branches in Deploy Previews and merge finished changes to the production branch when ready. Final form delivery needs a deployed-site check as described above.
+
+The retired `/private-chef/` URL redirects permanently to the homepage on Netlify. This rule lives in `netlify.toml` and also covers the path without a trailing slash. Astro's local server does not apply Netlify redirect rules.
 
 After choosing the final public domain, add Astro's `site` configuration and domain-specific canonical URLs/sitemap. GitHub source changes alone do not create or configure a Netlify account/project.
