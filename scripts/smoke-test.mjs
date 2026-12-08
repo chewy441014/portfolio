@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-const routes = ['/', '/tutoring/', '/web-development/', '/private-chef/'];
+const routes = ['/', '/tutoring/', '/web-development/'];
 const titles = new Set();
 
 function outputPath(urlPath) {
@@ -18,6 +18,7 @@ for (const route of routes) {
   assert.ok(title, `${route}: page title`);
   titles.add(title);
   assert.match(html, /<meta name="description" content="[^"]+"/, `${route}: description`);
+  assert.doesNotMatch(html, /private-chef|private chef/i, `${route}: retired service is not advertised`);
 
   const nav = html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(nav, `${route}: shared navigation`);
@@ -57,4 +58,5 @@ for (const route of routes) {
 }
 
 assert.equal(titles.size, routes.length, 'Each page has a distinct title.');
-console.log('Passed: four static pages, navigation, current-page states, titles, local links/assets/anchors, and Netlify form markup.');
+await assert.rejects(access(outputPath('/private-chef/')), { code: 'ENOENT' }, 'Retired service page is not generated.');
+console.log('Passed: three static pages, navigation, current-page states, titles, local links/assets/anchors, Netlify form markup, and retired service removal.');
