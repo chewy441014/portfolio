@@ -73,14 +73,14 @@ const projects = [
       </div>
       <div class="case-gallery">
         <figure>
-          <a href={mealBuilderScreenshot.src} aria-label="View full-size screenshot of the Tamfooderie meal builder">
+          <a class="case-image-link" href={mealBuilderScreenshot.src} aria-label="View full-size screenshot of the Tamfooderie meal builder">
             <Image src={mealBuilderScreenshot} alt="Tamfooderie meal builder with guided ordering steps, meal photos, prices, and selection buttons." width={1280} widths={[480, 800, 1280]} sizes="(max-width: 760px) calc(100vw - 40px), 570px" format="webp" quality={90} loading="lazy" />
           </a>
           <figcaption><strong>Meal ordering.</strong> A visual menu with a guided path to choosing and reviewing several meals.</figcaption>
           <a class="text-link case-live-link" href="https://tamfooderie.com/pages/build-your-meal-order">Try the meal builder</a>
         </figure>
         <figure>
-          <a href={holidayScreenshot.src} aria-label="View full-size screenshot of Tamfooderie holiday ordering">
+          <a class="case-image-link" href={holidayScreenshot.src} aria-label="View full-size screenshot of Tamfooderie holiday ordering">
             <Image src={holidayScreenshot} alt="Tamfooderie Christmas preorder page with a seasonal banner, pickup information, ordering steps, and menu categories." width={1280} widths={[480, 800, 1280]} sizes="(max-width: 760px) calc(100vw - 40px), 570px" format="webp" quality={90} loading="lazy" />
           </a>
           <figcaption><strong>Seasonal pre-orders.</strong> A dedicated ordering page that makes the holiday menu and pickup details visible.</figcaption>
@@ -150,7 +150,7 @@ const projects = [
   .case-contributions li + li { margin-top: .7rem; }
   .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .case-gallery figure { min-width: 0; margin: 0; }
-  .case-gallery figure > a { display: block; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 9px; background: var(--color-white); }
+  .case-image-link { display: block; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 9px; background: var(--color-white); }
   .case-gallery :global(img) { display: block; width: 100%; height: auto; }
   .case-gallery figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.65; }
   .case-live-link { margin-top: .75rem; min-height: 44px; }
