@@ -10,7 +10,7 @@ Three static pages for tutoring and web development, built with Astro and TypeSc
 
 ## Local setup
 
-Use Node 24 LTS. `.nvmrc` records the agreed version, `24.22.3`. npm is included with Node. From the repository folder:
+Use Node 24 LTS. `.nvmrc` records the agreed version, `24.22.3`. npm is included with Node. On Windows, use Git Bash. From the repository folder:
 
 ```sh
 git pull --ff-only
@@ -68,7 +68,9 @@ The site uses system fonts, inline SVG illustrations, and a supplied portrait. A
 
 The homepage uses `src/assets/preston-hill-headshot-edited.png`, a restrained color-balance and clarity edit of the supplied `6O8A9317.jpg`. The original is retained as `src/assets/preston-hill-headshot.jpg`; the page keeps the same framing and portrait-shaped display. Astro generates optimized WebP variants with enough resolution for that display. The Tamfooderie case-study screenshots were captured from the published [meal builder](https://tamfooderie.com/pages/build-your-meal-order) and [Christmas preorder page](https://tamfooderie.com/pages/christmas-pre-orders) on December 8, 2026. Their original JPEGs live in `src/assets/`; the page links to full-size versions. Retake these images when the featured ordering interfaces change.
 
-Copy is an initial draft for review. Before public launch, confirm service scope, subjects/student levels, qualifications, service area, availability, rates, and any photos or additional project examples. The site does not invent testimonials, credentials, client names, or prices.
+Service details reflect the supplied subjects, teaching experience, $30/hour tutoring rate, online and Athens–Tyler formats, and current Wednesday/Thursday/Sunday availability. Keep availability and project status current. Development scope, price, and timing are agreed after an inquiry. The site does not invent testimonials, credentials, or sales results.
+
+The homepage provides direct links to each service. Mobile service introductions omit decorative artwork so practical details appear sooner. Form inputs use 16px text and labels use 14px text at the default browser size. The Tamfooderie case study links both to full-size screenshots and the corresponding live ordering pages; personal software projects carry clear status labels.
 
 ## Contact forms
 

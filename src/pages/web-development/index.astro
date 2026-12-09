@@ -13,6 +13,7 @@ const projects = [
     name: 'Quest Giver',
     tagline: 'Everyday tracking in one place',
     category: 'Android application',
+    status: 'Personal project',
     color: 'green',
     description: 'An Android application that brings tasks, habits, and nutrition tracking together. Logging tools and history views help users review their activity over time, while a local database keeps their records on the device. The project combines interface design, persistent data, and the logic behind everyday interactions.',
     technologies: ['Kotlin', 'Jetpack Compose', 'Room'],
@@ -24,6 +25,7 @@ const projects = [
     name: 'RotoDrawPy',
     tagline: 'From images to a 3D-printable drawing tool',
     category: 'Python desktop project',
+    status: 'In development',
     color: 'orange',
     description: 'A Python project focused on image processing and the development of a functional, 3D-printable RotoDraw. The current desktop application handles image import, preview, and normalization. The next stage adds image processing, building toward the geometry and printable components needed to turn a digital image into a working drawing tool.',
     technologies: ['Python', 'Tkinter', 'Pillow'],
@@ -75,17 +77,19 @@ const projects = [
             <Image src={mealBuilderScreenshot} alt="Tamfooderie meal builder with guided ordering steps, meal photos, prices, and selection buttons." width={1280} widths={[480, 800, 1280]} sizes="(max-width: 760px) calc(100vw - 40px), 570px" format="webp" quality={90} loading="lazy" />
           </a>
           <figcaption><strong>Meal ordering.</strong> A visual menu with a guided path to choosing and reviewing several meals.</figcaption>
+          <a class="text-link case-live-link" href="https://tamfooderie.com/pages/build-your-meal-order">Try the meal builder</a>
         </figure>
         <figure>
           <a href={holidayScreenshot.src} aria-label="View full-size screenshot of Tamfooderie holiday ordering">
             <Image src={holidayScreenshot} alt="Tamfooderie Christmas preorder page with a seasonal banner, pickup information, ordering steps, and menu categories." width={1280} widths={[480, 800, 1280]} sizes="(max-width: 760px) calc(100vw - 40px), 570px" format="webp" quality={90} loading="lazy" />
           </a>
           <figcaption><strong>Seasonal pre-orders.</strong> A dedicated ordering page that makes the holiday menu and pickup details visible.</figcaption>
+          <a class="text-link case-live-link" href="https://tamfooderie.com/pages/christmas-pre-orders">View the holiday ordering page</a>
         </figure>
       </div>
       <div class="case-footer">
         <p>Screenshots captured December 8, 2026. Select an image to view it at full size.</p>
-        <a class="text-link" href="https://tamfooderie.com/">Visit Tamfooderie.com</a>
+        <div class="case-actions"><a class="text-link" href="#inquire">Discuss a similar project</a><a class="text-link" href="https://tamfooderie.com/">Visit Tamfooderie.com</a></div>
       </div>
     </div>
   </section>
@@ -98,7 +102,7 @@ const projects = [
       </div>
       <div class="builder-copy">
         <p>I start with the problem: what needs to work, who it’s for, and what would make it useful. I choose languages and platforms to fit the project, and learn what’s needed as the work develops.</p>
-        <p>My projects span web applications, Android apps, and Python desktop tools. That variety reflects how I like to work—asking questions, experimenting, and building toward a practical result.</p>
+        <p>After your inquiry, we’ll discuss what you need and agree on scope, price, and timing before work begins. You’ll review the work as it develops.</p>
       </div>
     </div>
   </section>
@@ -118,6 +122,7 @@ const projects = [
               </svg>
             </div>
             <h3 id={`${project.id}-heading`}>{project.name}</h3>
+            <p class="project-status">{project.status}</p>
             <p class="project-tagline">{project.tagline}</p>
             <p class="project-description">{project.description}</p>
             <ul class="project-technologies" aria-label={`${project.name} technologies`}>
@@ -148,9 +153,11 @@ const projects = [
   .case-gallery figure > a { display: block; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 9px; background: var(--color-white); }
   .case-gallery :global(img) { display: block; width: 100%; height: auto; }
   .case-gallery figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.65; }
+  .case-live-link { margin-top: .75rem; min-height: 44px; }
   .case-footer { display: flex; align-items: start; justify-content: space-between; gap: 2rem; margin-top: 2rem; }
   .case-footer p { margin: 0; font-size: .9rem; }
-  .case-footer a { flex-shrink: 0; }
+  .case-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .case-actions a { min-height: 44px; }
   .builder-section { border-bottom: 1px solid var(--color-rule); }
   .builder-introduction { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: 5rem; }
   .builder-copy p { max-width: 40rem; }
@@ -160,14 +167,15 @@ const projects = [
   .portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .portfolio-project { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid var(--color-rule); border-radius: 9px; }
   .project-topline { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
-  .project-category { max-width: 130px; margin: .4rem 0 0; font-size: .68rem; font-weight: 600; letter-spacing: .1em; line-height: 1.6; text-transform: uppercase; }
+  .project-category { max-width: 150px; margin: .4rem 0 0; font-size: .8rem; font-weight: 600; letter-spacing: .08em; line-height: 1.6; text-transform: uppercase; }
   .project-symbol { width: 60px; height: 60px; flex-shrink: 0; }
   .portfolio-project h3 { margin-bottom: .8rem; font-family: var(--font-display); font-size: 2.2rem; letter-spacing: -.04em; }
+  .project-status { margin-bottom: .8rem; font-size: .875rem; font-weight: 600; }
   .project-tagline { min-height: 3rem; margin-bottom: 1.1rem; font-size: .95rem; font-weight: 600; line-height: 1.5; }
-  .project-description { flex: 1; margin-bottom: 1.5rem; font-size: .9rem; line-height: 1.8; }
+  .project-description { flex: 1; margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.8; }
   .project-technologies { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
-  .project-technologies li { padding: .3rem .6rem; border: 1px solid currentColor; border-radius: 30px; font-size: .7rem; line-height: 1.4; }
-  .project-link { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 48px; padding-top: 1rem; border-top: 1px solid currentColor; font-size: .78rem; font-weight: 600; line-height: 1.5; text-decoration: none; }
+  .project-technologies li { padding: .3rem .6rem; border: 1px solid currentColor; border-radius: 30px; font-size: .8rem; line-height: 1.4; }
+  .project-link { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 48px; padding-top: 1rem; border-top: 1px solid currentColor; font-size: .9rem; font-weight: 600; line-height: 1.5; text-decoration: none; }
   .project-link:hover { text-decoration: underline; }
   .project-link :global(svg) { width: 22px; height: 22px; flex-shrink: 0; }
   .card-green .project-link:focus-visible { outline-color: var(--color-orange); }
@@ -179,7 +187,8 @@ const projects = [
   }
   @media (max-width: 760px) {
     .development-service-grid, .case-copy, .case-gallery { grid-template-columns: 1fr; }
-    .development-service-grid { gap: 1.8rem; }
+    .development-service-grid { gap: 1.5rem; margin-top: 1.5rem; }
+    .development-service-grid h3, .case-copy h3 { font-size: 1.5rem; }
     .case-copy { gap: 1.5rem; }
     .case-gallery { gap: 2rem; }
     .case-footer { flex-direction: column; gap: 1rem; }
@@ -188,7 +197,6 @@ const projects = [
     .portfolio-project { padding: 26px; }
     .portfolio-project h3 { font-size: 2.3rem; }
     .project-tagline { min-height: 0; }
-    .project-description { font-size: .95rem; }
-    .project-link { font-size: .85rem; }
+    .project-description { font-size: 1rem; }
   }
 </style>
